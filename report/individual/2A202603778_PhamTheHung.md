@@ -17,19 +17,19 @@
 1. **Example 1 — Hello world agent có span tool `say_hello`:**
    - Trace ID: `e37631716b5e8cfadd49e74bc4443b03`
    - Cây span ghi nhận: `CHAIN invocation [hello_app]` → `AGENT agent_run [hello_agent]` → `GENERATION call_llm` → `TOOL say_hello` → `GENERATION call_llm`.
-   - Bằng chứng ảnh/link: `submission/evidence/cp1-ex1-tool-span.png` *(bổ sung ảnh chụp từ Langfuse hoặc link Share public cho trace `e37631716b5e8cfadd49e74bc4443b03`)*
+   - Bằng chứng ảnh: ![CP1 Example 1 - tool span say_hello](../../submission/evidence/cp1-ex1-tool-span.png)
 2. **Example 2 — Trace có tên, tags và metadata (`hello-agent-request`):**
    - Trace ID: `f249276ed44d40d6dafef2438c27d457`
    - Thuộc tính gắn kèm: `trace_name = "hello-agent-request"`, `tags = ["google-adk", "cookbook"]`, `metadata = {"example": "named-trace"}`; có đủ span `TOOL say_hello`.
-   - Bằng chứng ảnh/link: `submission/evidence/cp1-ex2-named-trace.png`
+   - Bằng chứng ảnh: ![CP1 Example 2 - named trace](../../submission/evidence/cp1-ex2-named-trace.png)
 3. **Example 3 — Multi-agent pipeline (`research-pipeline`):**
    - Trace ID: `c82bd282da9c76ec7e332ac2c7ed35fb`
    - Cây span ghi nhận: `CHAIN invoke_workflow research_pipeline` → `AGENT agent_run [researcher]` (`GENERATION call_llm`, lưu `output_key="research_notes"`) → `AGENT agent_run [writer]` (`GENERATION call_llm`, đọc `{research_notes}` và tóm tắt đúng nội dung).
-   - Bằng chứng ảnh/link: `submission/evidence/cp1-ex3-pipeline.png`
+   - Bằng chứng ảnh: ![CP1 Example 3 - research pipeline](../../submission/evidence/cp1-ex3-pipeline.png)
 4. **Example 4 — Trace có score phản hồi người dùng (`adk-request`):**
    - Trace ID: `8faa104adbe27ba3ee8430f275f0e34e`
    - Cây span gồm `SPAN adk-request` bọc `CHAIN invocation [hello_app]` → `AGENT agent_run [hello_agent]` → `TOOL say_hello`; gắn score `user-feedback = 1` (`NUMERIC`, comment `"The answer was helpful."`).
-   - Bằng chứng ảnh/link: `submission/evidence/cp1-ex4-scored.png`
+   - Bằng chứng ảnh: ![CP1 Example 4 - scored trace](../../submission/evidence/cp1-ex4-scored.png)
 
 ### Vì sao Example 2 phải dùng `run_async()`?
 - Langfuse dùng OpenTelemetry context (dựa trên `contextvars.ContextVar` của Python) bên trong khối `with propagate_attributes(trace_name=..., tags=..., metadata=...)` để tự động gắn thuộc tính cho mọi span sinh ra bên trong.
@@ -59,7 +59,8 @@
     - Gold: `category=hang_hong, priority=P1, escalate=true` · Output v1: `priority=P1, escalate=false` (dù đã xếp P1 giá trị 11,5 triệu nhưng vẫn không chuyển cấp).
   - **Trace minh họa 3 (false positive):** `T006` — trace ID `4438a8be3379d7a1de65ddd4ab69dc40`
     - Ticket hoàn tiền 2.900.000 đồng (`priority=P2`), gold `escalate=false` nhưng v1 dự đoán nhầm `escalate=true`.
-  - Ảnh Langfuse lọc theo version `v1-417e8368`: `submission/evidence/cp2-langfuse-v1.png`
+  - Ảnh Langfuse lọc theo version `v1-417e8368`:
+    ![CP2 Langfuse filter v1-417e8368](../../submission/evidence/cp2-langfuse-v1.jpg)
 - **Điều gì xảy ra khi sửa `v1.yaml` sau khi đã đăng ký, và vì sao như vậy là đúng:**
   - Khi chạy `eval --label production` (hoặc `release`/`ci`), CLI tải `release/bundles/v1.yaml`, tính lại `compute_digest` và so với `digest` (`sha256:417e8368e80dc27a`) lưu trong `release/registry.json`. Nếu lệch, hệ thống dừng ngay với thông báo: *"File release/bundles/v1.yaml đã bị sửa sau khi đăng ký: digest ... khác ... trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới."*
   - Cơ chế này đúng vì nếu cho sửa tại chỗ một version đã chạy production, toàn bộ lịch sử audit, trace Langfuse gắn `v1-417e8368` và thao tác rollback về v1 sẽ không còn khớp với cấu hình thực tế từng chạy.
@@ -123,11 +124,14 @@
 - **PR #1 có check `eval-gate` xanh:**
   - Pull Request: https://github.com/thehung1406/K5-Track2-DAY26-PhamTheHung-2A202603778-LLMOps-AgentOps-Release-Observability/pull/1
   - Workflow run (`gate: pass`, 6s): https://github.com/thehung1406/K5-Track2-DAY26-PhamTheHung-2A202603778-LLMOps-AgentOps-Release-Observability/actions/runs/48952378580/job/150562406976
-  - Ảnh chụp PR xanh: `submission/evidence/cp4-pr1-green.png`
+  - Ảnh chụp PR #1 check xanh:
+    ![CP4 PR1 eval-gate green](../../submission/evidence/cp4-pr1-green.png)
 - **So sánh trace v1 và v2 trên cùng ticket (trong đợt promote `rel-0f0f28e8cf`):**
   - Ticket `T016` (sai địa chỉ): v1 trace `70e511cd9bd4902d942d1fef4ce216b0` sai cả `priority` và `escalate` → v2 trace `75b59b43c9a26ead6ad9037580b4fdb6` đúng cả 3 trường (`category`, `priority`, `escalate`).
   - Ticket `T030` (hàng vỡ 11,5 triệu): v1 trace `95be696f445c1035517e498250c01835` sai `escalate=false` → v2 trace `0c7a494a4ad6d18fea806c40e26410f3` sửa đúng `escalate=true`.
-  - Ảnh so sánh trace v1/v2 trên Langfuse: `submission/evidence/cp4-langfuse-v1-vs-v2.png`
+  - Ảnh so sánh trace v1 (`v1-417e8368`, `field_accuracy=0.33`) và v2 (`cand-cd10a9dc`, `field_accuracy=1.00`) trên ticket `T016`:
+    ![CP4 Langfuse v1 vs v2 T016](../../submission/evidence/cp4-langfuse-v1-vs-v2.jpg)
+    ![CP4 Langfuse v1 metadata](../../submission/evidence/cp4-langfuse-v1-metadata.png)
 
 ---
 
@@ -176,7 +180,10 @@
 - **Link PR #2 có check `eval-gate` đỏ (không merge):**
   - Pull Request: https://github.com/thehung1406/K5-Track2-DAY26-PhamTheHung-2A202603778-LLMOps-AgentOps-Release-Observability/pull/2
   - Workflow run (`gate: fail`, 7s): https://github.com/thehung1406/K5-Track2-DAY26-PhamTheHung-2A202603778-LLMOps-AgentOps-Release-Observability/actions/runs/48952475303/job/150562722945
-  - Ảnh chụp PR đỏ: `submission/evidence/cp5-pr2-red.png`
+  - Ảnh chụp PR #2 check đỏ:
+    ![CP5 PR2 eval-gate red](../../submission/evidence/cp5-pr2-red.png)
+  - Ảnh trace `v3-hotfix` lỗi tool `lookup_order` trên Langfuse (`8028a3334dd626743fefde25c1f55448`, `version=cand-20b1ac79`):
+    ![CP5 Langfuse v3 lookup_order error](../../submission/evidence/cp5-langfuse-v3-error.png)
 
 ---
 
@@ -225,12 +232,12 @@
 ## 9. Tự đánh giá
 
 - **Điểm tự chấm theo `RUBRIC.md`:**
-  - **C1 (CP1):** 10/10 *(đủ 4 trace đúng cấu trúc + score, giải thích đúng cơ chế `ContextVar`/`run_async`; cần đính kèm đủ ảnh chụp Langfuse trước khi chốt nộp)*
-  - **C2 (CP2):** 15/15 *(digest pass, baseline v1 có trace, chỉ đúng field yếu nhất `escalate` 55% + 3 trace minh họa)*
+  - **C1 (CP1):** 10/10 *(đủ 4 trace + 4 ảnh chụp đúng cấu trúc & score, giải thích đúng cơ chế `ContextVar`/`run_async`)*
+  - **C2 (CP2):** 15/15 *(digest pass, baseline v1 có trace, ảnh lọc version `v1-417e8368`, chỉ đúng field yếu nhất `escalate` 55% + 3 trace minh họa)*
   - **C3 (CP3):** 25/25 *(gate cài đủ luật biên + bằng chứng, đủ 2 log thí nghiệm INCONCLUSIVE & FAIL)*
-  - **C4 (CP4):** 20/20 *(v2 cải thiện +16.7% score với `logix-mini`, đủ audit `paused` + `promoted`, PR #1 xanh)*
-  - **C5 (CP5):** 20/20 *(PR #2 đỏ, đủ audit `blocked` + `override-promoted` + `rolled-back`, điều tra root cause `order_id -> orderId` kèm 3 cặp trace)*
-  - **C6 (Báo cáo & nộp bài):** 10/10 *(sau khi bổ sung ảnh chụp Langfuse & PR vào `submission/evidence/`)*
+  - **C4 (CP4):** 20/20 *(v2 cải thiện +16.7% score với `logix-mini`, đủ audit `paused` + `promoted`, PR #1 xanh + ảnh so trace v1/v2)*
+  - **C5 (CP5):** 20/20 *(PR #2 đỏ + ảnh trace lỗi `lookup_order`, đủ audit `blocked` + `override-promoted` + `rolled-back`, điều tra root cause `order_id -> orderId` kèm 3 cặp trace)*
+  - **C6 (Báo cáo & nộp bài):** 10/10 *(đúng quy ước đặt tên repo & báo cáo, đủ ảnh bằng chứng, không lộ key)*
   - **Bonus B1 + B2:** 10/10 *(đủ code `canary.py`, `drift.py`, 2 test `test_my_canary.py`, log `drift` và eval `peak`)*
 - **Điều học được nhiều nhất:** Sự khác biệt thực tế giữa "điểm tuyệt đối có vẻ ổn" với "regression so với baseline", lý do `INCONCLUSIVE` phải fail-closed thay vì cho qua, và tốc độ khôi phục sự cố khi tách riêng version bất biến với nhãn `production` di động.
 

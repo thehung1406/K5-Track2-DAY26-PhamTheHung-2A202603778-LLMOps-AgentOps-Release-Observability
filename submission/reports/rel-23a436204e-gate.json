@@ -1,0 +1,12 @@
+{
+  "release_id": "rel-23a436204e",
+  "baseline_run": "baseline-977540c7",
+  "candidate_run": "candidate-34d21b57",
+  "decision": "INCONCLUSIVE",
+  "policy_version": "gate-v1",
+  "checks": [],
+  "reasons": [
+    "baseline thiếu judge coverage: 0.6500 < 0.9",
+    "candidate thiếu judge coverage: 0.6500 < 0.9"
+  ]
+}

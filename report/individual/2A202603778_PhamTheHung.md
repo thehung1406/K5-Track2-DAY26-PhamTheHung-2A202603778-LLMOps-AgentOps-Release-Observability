@@ -4,7 +4,7 @@
 
 - **Họ tên:** Phạm Thế Hùng
 - **MSSV (trùng `student.yaml`):** `2A202603778`
-- **Email:** `thehung1406@gmail.com`
+- **Email:** `26ai.hungpt5@vinuni.edu.vn`
 - **Link repository:** https://github.com/thehung1406/K5-Track2-DAY26-PhamTheHung-2A202603778-LLMOps-AgentOps-Release-Observability
 - **Dataset version:** `ds-46a8ebdccf` (main, 20 tickets) · `ds-811e83f196` (peak, 20 tickets)
 - **Hệ điều hành / Python:** Windows 11 (`Windows-10-10.0.26300-SP0`) · Python `3.11.9`

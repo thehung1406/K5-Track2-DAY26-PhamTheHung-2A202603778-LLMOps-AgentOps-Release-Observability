@@ -18,6 +18,15 @@
       "commit_message": "Bo sung luat phan loai escalate, priority (P1/P2/P3) va vi du cho prompt de cai thien diem yeu tu CP2",
       "created_at": "2026-12-12T08:28:37+00:00",
       "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:20b1ac79815bcef3",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Đồng bộ naming camelCase theo Order API v2",
+      "created_at": "2026-12-12T08:30:00+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T08:28:44+00:00",
       "reason": "promoted (rel-0f0f28e8cf)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:30:08+00:00",
+      "reason": "override emergency-promotion-v1: Sales yeu cau phat hanh khan cap hotfix dong bo Order API v2 trong dem (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:30:15+00:00",
+      "reason": "rollback: Phat hien 100% tool_error_rate tren lookup_order do doi order_id thanh orderId lam tut score va tang p95 latency (INC-2601)"
     }
   ]
 }

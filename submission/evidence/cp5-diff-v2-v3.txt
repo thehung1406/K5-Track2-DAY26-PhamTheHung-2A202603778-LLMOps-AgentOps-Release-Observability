@@ -1,0 +1,5 @@
+﻿v2.yaml sha256:cd10a9dc936f1605  vs  v3-hotfix.yaml sha256:20b1ac79815bcef3
+Trường pinned khác nhau: ['tools']
+  tools:
+    - [{"name": "lookup_order", "description": "Tra trạng thái và lịch sử vận chuyển của một đơn hàng.", "parameters": {"order_id": "string"}}]
+    + [{"name": "lookup_order", "description": "Tra trạng thái và lịch sử vận chuyển của một đơn hàng.", "parameters": {"orderId": "string"}}]
